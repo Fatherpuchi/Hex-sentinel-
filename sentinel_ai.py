@@ -7499,6 +7499,13 @@ def run_legacy_pipeline(symbol="BTCUSDT"):
     # STAGE 7.6.8.7 — STRUCTURED PIPELINE RESULT
     # ============================================================
 
+    # gate_trace_v1 (errata 93): shadow log only, never changes a decision
+    try:
+        import gate_trace_log as _gtl
+        _gtl.log_decision(dict(locals()))
+    except Exception as _e:
+        print("  (gate trace not logged: " + str(_e)[:50] + ")")
+
     return {
         "symbol": symbol,
         "current_price": current_price,

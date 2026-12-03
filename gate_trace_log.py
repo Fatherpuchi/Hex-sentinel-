@@ -109,7 +109,7 @@ def build_row(v, source, now=None):
 
 def insert(r, db=None):
     con = connect(db)
-    n = con.execute("select count(*) from shadow_gate_trace where symbol=? and day=?",
+    n = con.execute("select count(*) from shadow_gate_trace where symbol=? and day=? and length(stage1)>0",
                     (r["symbol"], r["day"])).fetchone()[0]
     r["dup"] = 1 if n else 0
     names = [c for c, _ in COLS if c in r]
@@ -123,6 +123,9 @@ def log_decision(v, db=None):
     try:
         r = build_row(v, _src())
         if not r["symbol"]:
+            return
+        if not r["stage1"]:
+            print("  (gate trace: Stage 1 value missing, row not logged)")
             return
         insert(r, db)
         print("  gate trace: %s | stage_held %s | score %s (log only)"
@@ -186,7 +189,7 @@ def run(db=None, fetch=None, now=None, limit=RUN_LIMIT, pause=0.15):
 
 
 def load(con):
-    cur = con.execute("select * from shadow_gate_trace where dup=0")
+    cur = con.execute("select * from shadow_gate_trace where dup=0 and length(stage1)>0")
     names = [d[0] for d in cur.description]
     return [dict(zip(names, r)) for r in cur.fetchall()]
 
@@ -322,6 +325,21 @@ def selftest():
     assert obs > 15 and p < 0.05, (obs, p)
     obs2, p2 = boot([("d%d" % i, i % 2, 0.5) for i in range(30)])
     assert abs(obs2) < 1e-9 and p2 > 0.2, (obs2, p2)
+    import io, contextlib
+    v2 = dict(v)
+    v2.pop("status")
+    db4 = os.path.join(tempfile.mkdtemp(), "t4.db")
+    with contextlib.redirect_stdout(io.StringIO()):
+        log_decision(v2, db4)
+    assert connect(db4).execute("select count(*) from shadow_gate_trace").fetchone()[0] == 0
+    with contextlib.redirect_stdout(io.StringIO()):
+        log_decision(v, db4)
+    assert connect(db4).execute("select count(*) from shadow_gate_trace").fetchone()[0] == 1
+    db5 = os.path.join(tempfile.mkdtemp(), "t5.db")
+    insert(build_row(v2, "sp", now), db5)
+    insert(build_row(v, "sp", now), db5)
+    assert [x[0] for x in connect(db5).execute("select dup from shadow_gate_trace order by id")] == [0, 0]
+    assert len(load(connect(db5))) == 1
     print("selftest OK")
 
 

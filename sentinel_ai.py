@@ -7502,7 +7502,7 @@ def run_legacy_pipeline(symbol="BTCUSDT"):
     # gate_trace_v1 (errata 93): shadow log only, never changes a decision
     try:
         import gate_trace_log as _gtl
-        _gtl.log_decision(dict(locals()))
+        _gtl.log_decision(dict(locals(), status=status, signal=signal, risk_status=risk_status, final_action=final_action))
     except Exception as _e:
         print("  (gate trace not logged: " + str(_e)[:50] + ")")
 

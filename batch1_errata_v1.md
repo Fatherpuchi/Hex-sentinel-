@@ -353,3 +353,6 @@ First real sp rows (shadow_gate_trace ids 1-4, 2026-12-03) had empty stage1 and 
 
 ## Errata 97 (2026-12-04): persona_v1 spec FROZEN (text only, no code)
 persona_v1_spec.md, frozen at this commit time. Display-only character for Hex: fixed line templates built from values already computed, plus an on-demand record line from paper_trade_plans and shadow_gate_trace. Not in any AI prompt, no vote, no gate input, no AI call, no quota; no effect on accuracy is expected and none is tested. Rules R1-R8 are checked by the selftest of the later code (needs a separate go). Next free errata number: 98.
+
+## Errata 98 (2026-12-04): oi_v1 spec FROZEN (text only, no code)
+oi_v1_spec.md, frozen at this commit time. Daily Binance USD-M Futures open interest, funding and global long/short account ratio for the 40 shadow coins, plus a descriptive Fear and Greed log. ONE primary test: mean daily Spearman correlation between long_pct and the next-24h return across coins, day-bootstrap, two-sided p<0.05, read only at 20 days with at least 20 OK coins each. Endpoints are written from memory and unverified; the first check is owner-pasted. No code written (needs a separate go). Next free errata number: 99.

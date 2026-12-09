@@ -69,7 +69,17 @@ if [ -f sigaudit_log.py ]; then
   else echo "FAIL: sigaudit_log selftest"; FAILS="$FAILS sigaudit_selftest"; fi
 fi
 
+if [ -f oi_log.py ]; then
+  if python3 oi_log.py selftest >/dev/null 2>&1; then step oi_log 4 oi_log.py run
+  else echo "FAIL: oi_log selftest"; FAILS="$FAILS oi_selftest"; fi
+fi
+
+if [ -f gate_trace_log.py ]; then
+  if python3 gate_trace_log.py selftest >/dev/null 2>&1; then step gate_trace_log 4 gate_trace_log.py run
+  else echo "FAIL: gate_trace_log selftest"; FAILS="$FAILS gate_trace_selftest"; fi
+fi
+
 B=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 U=$(git rev-list --count "origin/$B..HEAD" 2>/dev/null)
 echo "== summary: failed:${FAILS:- none} | unpushed local commits: ${U:-?}"
-echo "next, inside Hex: sp resume (or sp 5), then pw."
+echo "next: python3 orderbook_log.py run (right before sp, once per UTC day), then inside Hex: sp resume (or sp 5), then pw."

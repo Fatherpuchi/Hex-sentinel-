@@ -365,3 +365,6 @@ Two steps added before the summary, each guarded by its selftest like the other 
 
 ## Errata 101 (2026-12-09): ctx_line_v1 spec FROZEN (text only, no code)
 ctx_line_v1_spec.md, frozen at this commit time. Display-only line after each decision with the latest oi_v1 and orderbook_v2 numbers and their ages, read-only from shadow.db. Not in any AI prompt, no vote, no gate input, no AI call, no quota, no new table; no effect on accuracy is expected and none is tested. A shadow-vote log is deferred to ctx_line_v2 until the oi_v1 and orderbook_v2 primary tests are readable. Code needs a separate go. Next free errata number: 102.
+
+## Errata 102 (2026-12-10): hl_whales_v1 spec FROZEN (text only, no code)
+hl_whales_v1_spec.md, frozen at this commit time. Daily snapshot of the net long share of a fixed set of 100 Hyperliquid accounts (the largest by account value at seed time, not by profit) per coin, from the public info endpoint. ONE primary test: mean daily Spearman correlation between net_share and the next-24h return across coins (at least 15 OK coins a day), day-bootstrap, two-sided p<0.05, read only at 20 days. The endpoints and the leaderboard file are from third-party pages and unverified; the first check and seed are owner-pasted. No code written (needs a separate go). Next free errata number: 103.

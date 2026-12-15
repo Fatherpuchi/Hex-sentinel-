@@ -1,0 +1,407 @@
+{
+ "seeded_utc": "2026-12-12T08:07:58Z",
+ "source": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
+ "rule": "largest accountValue",
+ "wallets": [
+  {
+   "address": "0xa822a9ceb6d6cb5b565bd10098abcfa9cf18d748",
+   "account_value": 12929198522.26264
+  },
+  {
+   "address": "0x1c498a93b145e7a73d69691e9023f6f308e1cc3f",
+   "account_value": 4227887841.843641
+  },
+  {
+   "address": "0x24de6b77e8bc31c40aa452926daa6bbab7a71b0f",
+   "account_value": 625529546.271587
+  },
+  {
+   "address": "0x393d0b87ed38fc779fd9611144ae649ba6082109",
+   "account_value": 515336030.216679
+  },
+  {
+   "address": "0xaacda0c3abb5da3d13cd5c1429b0a7410aa481a6",
+   "account_value": 375074030.1665
+  },
+  {
+   "address": "0x8d68efbf06fb8cf932518bcb53705e674c4852dc",
+   "account_value": 260019899.899633
+  },
+  {
+   "address": "0xe6111266afdcdf0b1fe8505028cc1f7419d798a7",
+   "account_value": 245649600.96996
+  },
+  {
+   "address": "0x875783b13e6157e8fb70985c9602afa18e7a31d1",
+   "account_value": 188566768.551323
+  },
+  {
+   "address": "0x488d2a9b70cc18ef66057a48ab3d59da1c59fe08",
+   "account_value": 186752263.506235
+  },
+  {
+   "address": "0x4eb8d907136189a34c9b087950211b6a566f7819",
+   "account_value": 148086043.849095
+  },
+  {
+   "address": "0x05cafe987297448f21a3c7ae0ae815fddecac655",
+   "account_value": 143467131.16826
+  },
+  {
+   "address": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+   "account_value": 138789484.990408
+  },
+  {
+   "address": "0x527366e601d2e378aa0e6f488ce318be4948065f",
+   "account_value": 131418495.615
+  },
+  {
+   "address": "0x85530f0ff6496c72a619f37a60f3c1a59077737f",
+   "account_value": 115232245.609151
+  },
+  {
+   "address": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
+   "account_value": 111453135.23570599
+  },
+  {
+   "address": "0x1ab185be5ff61f7b678d6a871d439307cd0752e3",
+   "account_value": 107875589.311966
+  },
+  {
+   "address": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
+   "account_value": 98990122.79906502
+  },
+  {
+   "address": "0x469f690213c467c39a23efacfd2816896009d7d8",
+   "account_value": 97051719.679116
+  },
+  {
+   "address": "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",
+   "account_value": 83859249.35150999
+  },
+  {
+   "address": "0x493db0ed7514c975e9abcc110bd40c473b6763e3",
+   "account_value": 79110331.62955
+  },
+  {
+   "address": "0x3258e4e06929b746854c989de764efd015db3943",
+   "account_value": 78953237.085223
+  },
+  {
+   "address": "0x0d446c3372a9ba9cddef0eef7a1afab6dc0e8c0b",
+   "account_value": 73260096.214179
+  },
+  {
+   "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
+   "account_value": 68879426.413007
+  },
+  {
+   "address": "0xfec495e7432264678175bea68c4d7678944f6635",
+   "account_value": 68091221.73283
+  },
+  {
+   "address": "0x7aa14144f5811aab1ba4a07f014a592f8c9d864c",
+   "account_value": 68043515.333735
+  },
+  {
+   "address": "0xe867fbdad3291530e41530301ecb77693850c78e",
+   "account_value": 67321528.260736
+  },
+  {
+   "address": "0xf8e3128c778a828f079049eefb89a9041cb4af4d",
+   "account_value": 61234457.952352
+  },
+  {
+   "address": "0x4e14fc11f58b64740e66e4b1aa188a4b007c0eab",
+   "account_value": 60506418.890325
+  },
+  {
+   "address": "0xd0e2842e830f2107f151ec0bd307c5871a3b4018",
+   "account_value": 58922202.422882
+  },
+  {
+   "address": "0x659ddde484fd9dc313917d5de92a52b6a74a9d63",
+   "account_value": 58145041.2075
+  },
+  {
+   "address": "0x85ecf584f25db6f146718b86d493e33c5af72052",
+   "account_value": 57018447.203643
+  },
+  {
+   "address": "0xbdfa4f4492dd7b7cf211209c4791af8d52bf5c50",
+   "account_value": 56960804.80598199
+  },
+  {
+   "address": "0x856c35038594767646266bc7fd68dc26480e910d",
+   "account_value": 54206517.600924
+  },
+  {
+   "address": "0xf9693821d9235a3c08b1c5abfd8dd6d908ee9e12",
+   "account_value": 51998899.231711
+  },
+  {
+   "address": "0xef406d8e729b6de82852912289f8b70bbdc49956",
+   "account_value": 50272134.95007
+  },
+  {
+   "address": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
+   "account_value": 50208678.123748004
+  },
+  {
+   "address": "0x45d26f28196d226497130c4bac709d808fed4029",
+   "account_value": 48261937.541728
+  },
+  {
+   "address": "0x03b9a189e2480d1e4c3007080b29f362282130fa",
+   "account_value": 47230126.441353984
+  },
+  {
+   "address": "0xf47aad93dbdd5cfae218fe02ede7fe6e503cb942",
+   "account_value": 46374769.960219
+  },
+  {
+   "address": "0xff4cd3826ecee12acd4329aada4a2d3419fc463c",
+   "account_value": 45918097.646459006
+  },
+  {
+   "address": "0xf818fa41af44a1b42ba7433f4ec472be40a2c268",
+   "account_value": 45568495.322267
+  },
+  {
+   "address": "0x5a264a3c43e7c4a7355f15af76f865cfde8c2208",
+   "account_value": 44020772.589616
+  },
+  {
+   "address": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
+   "account_value": 43469363.55046701
+  },
+  {
+   "address": "0x4f8613500222a4b6e7f570c23ec59c7d936977f1",
+   "account_value": 39894157.52897
+  },
+  {
+   "address": "0x4ec8fe22a531a96c8a846aaf5cbef73202649a80",
+   "account_value": 39600372.990594
+  },
+  {
+   "address": "0x5db8407afb7d4afe1f9c47e59be79e7a7c29f18c",
+   "account_value": 39407914.733081
+  },
+  {
+   "address": "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
+   "account_value": 38672797.938895
+  },
+  {
+   "address": "0x5c28f772c43b12d5e4bcddfca52d8ea663d46ca6",
+   "account_value": 38083118.920347
+  },
+  {
+   "address": "0x931dee7d984fdf3a6984937a153580a0bd5492c5",
+   "account_value": 38083115.966081
+  },
+  {
+   "address": "0xb6a498c99e2a9a3bfed7d5d7499329f79bb91d47",
+   "account_value": 38083115.964295
+  },
+  {
+   "address": "0x6b05807ca5015895ed3e5175ae00b3d41d024b4e",
+   "account_value": 37957400.254179
+  },
+  {
+   "address": "0x5a4c72baec04cb0a3b4e61b373727c793315072c",
+   "account_value": 37757850.354604
+  },
+  {
+   "address": "0xf992aa323ec183733213f874b6322b8bd1aad625",
+   "account_value": 37325886.676231
+  },
+  {
+   "address": "0x910538a18bd911de72e849822c8d658b72ed0541",
+   "account_value": 37323134.22463
+  },
+  {
+   "address": "0x1419e75330c71ce463102e6a1eb62fe80b412d5f",
+   "account_value": 36318900.258494
+  },
+  {
+   "address": "0xdc94648b243ba2b3e627d7984018b72d96ffb55f",
+   "account_value": 35897711.518024
+  },
+  {
+   "address": "0x80d70db097193ad5a60d434329e72251c19609b9",
+   "account_value": 35610209.486915
+  },
+  {
+   "address": "0x4c7ea3e9b0e7f0f2ab0d60c22b6d12ff81c09899",
+   "account_value": 35164608.042408
+  },
+  {
+   "address": "0x6183aecb22b09b4cb167f2b42c611243c7e74318",
+   "account_value": 35133459.732334
+  },
+  {
+   "address": "0x3dc908374e11623d8eb9f07dfc7a2e5e803a54b0",
+   "account_value": 35024198.741516
+  },
+  {
+   "address": "0x3e71175af4d2a685411d4bb3c9550b525b2fb9eb",
+   "account_value": 34746725.753586
+  },
+  {
+   "address": "0x15a9d84539028adc387c0bcf02588954e4fa4138",
+   "account_value": 34728621.586672
+  },
+  {
+   "address": "0x0b8aa35c28b7c6ab18f11dc168f437a8a69fd4f8",
+   "account_value": 34725644.350156
+  },
+  {
+   "address": "0x1e8fa79fc581a496513c1d90207e88f289aa158d",
+   "account_value": 34162741.524901
+  },
+  {
+   "address": "0xd9b7b09eb1e2ccbfe293e96a2172a80a47a9582e",
+   "account_value": 33806698.662847
+  },
+  {
+   "address": "0x13c50dcdee4bbcba71baf578b345cdd35c7928be",
+   "account_value": 33801522.225878
+  },
+  {
+   "address": "0xcac19662ec88d23fa1c81ac0e8570b0cf2ff26b3",
+   "account_value": 33623307.582511
+  },
+  {
+   "address": "0xc926ddba8b7617dbc65712f20cf8e1b58b8598d3",
+   "account_value": 33003546.419076003
+  },
+  {
+   "address": "0x6788a77eab0023851b1b7b4ad6b1cc0a79afbcf1",
+   "account_value": 32443593.84142
+  },
+  {
+   "address": "0x2ee6bef5b7b63aeefc9059f1436dabe259c34d1c",
+   "account_value": 32322049.3485
+  },
+  {
+   "address": "0x88560b720239179d7f3f9e49ca934a4861593d7f",
+   "account_value": 32248881.171196
+  },
+  {
+   "address": "0xb3bd5fafb3dcb7ff0d27a6dcdb1974a2f8ac221d",
+   "account_value": 31415038.5853
+  },
+  {
+   "address": "0xfd7a84563bf1962498ba82baf3a66b2b326ffb32",
+   "account_value": 31128970.423444
+  },
+  {
+   "address": "0x484bc1608211d0604bf70bae72792a56884562f8",
+   "account_value": 31108019.463911
+  },
+  {
+   "address": "0x556d2bbd04cc98c6eb9b626c9d829dd5fec5605e",
+   "account_value": 30911430.14468
+  },
+  {
+   "address": "0x62bc1fe6009388219dd84f9dca37930f6fb6fa22",
+   "account_value": 30869151.771493
+  },
+  {
+   "address": "0x0c46eb73fae2816f219fcf11f50d6d3c59b5819e",
+   "account_value": 30816241.5264
+  },
+  {
+   "address": "0x423d7f725ae7056f03f7ef57f9d0303f91c62e06",
+   "account_value": 30779541.369454
+  },
+  {
+   "address": "0x4e5319deb1072b01439ee674db5c321d11fd96f8",
+   "account_value": 30730774.152981
+  },
+  {
+   "address": "0x980a88234fd755cc40a2edc2ab2bf41ffc33a16a",
+   "account_value": 30660751.551141
+  },
+  {
+   "address": "0x05ffafc6c0efe96584e7237cf27132fcd9d308ce",
+   "account_value": 30645595.01305
+  },
+  {
+   "address": "0x1abd8168ea60b37a6a8cc149fa058910d89b0767",
+   "account_value": 30620613.815279
+  },
+  {
+   "address": "0xa7621b2a64ec9438669071922dc9bc5c1534f8c7",
+   "account_value": 30579013.209713
+  },
+  {
+   "address": "0x6eba10acaaf584f662691a13795aef5741287359",
+   "account_value": 30511418.875684
+  },
+  {
+   "address": "0x987f82a4a19848eaac4fe0be550d1eb4e1518573",
+   "account_value": 30495219.019199
+  },
+  {
+   "address": "0x320c8988e3d1b5198f335802d7bfd2728a8fcac6",
+   "account_value": 30487579.890271
+  },
+  {
+   "address": "0x14972b3f0140ad3e80f191d4b3f5728d7ee5a652",
+   "account_value": 30479371.905164
+  },
+  {
+   "address": "0xbcd5eaedcb8b975a1310f954ede23e6d23ab7e49",
+   "account_value": 30459922.290016
+  },
+  {
+   "address": "0x88806a71d74ad0a510b350545c9ae490912f0888",
+   "account_value": 30439078.903486
+  },
+  {
+   "address": "0xfe7409d80806b7477b55837f741f726809a0785b",
+   "account_value": 30372486.620517
+  },
+  {
+   "address": "0x7aca09667816a4817b8bc697fb239ad42ff9f553",
+   "account_value": 30277271.60054
+  },
+  {
+   "address": "0x08e9c89f46dccee91bdb85c6532eb93a4c335efe",
+   "account_value": 30228759.219251
+  },
+  {
+   "address": "0x71f0019cc7fa79e4f42587fb7b9a817d8d2429ec",
+   "account_value": 30184248.068653
+  },
+  {
+   "address": "0xf605cd3adabbc3110bc3efb85ebe7be57590a527",
+   "account_value": 30183389.768536
+  },
+  {
+   "address": "0xbee95bb47bc4e28bb1fd489a2d0f873fe59172ad",
+   "account_value": 30169402.659296
+  },
+  {
+   "address": "0x35e7771e1b64f8b5c1c9efa82e2242aecd4153b1",
+   "account_value": 30164592.823643
+  },
+  {
+   "address": "0x8888888c43cbb7e1c4132542e46831bffd866ed3",
+   "account_value": 30099029.182141
+  },
+  {
+   "address": "0x10f32d13169dace9fa37ad7dcdc9071c290f3c11",
+   "account_value": 30080108.225584
+  },
+  {
+   "address": "0xf02021e26e0bbfef8ffa2cc9cb64305a8ae465b4",
+   "account_value": 30032703.945535
+  },
+  {
+   "address": "0xb0a55f13d22f66e6d495ac98113841b2326e9540",
+   "account_value": 30000000.0
+  }
+ ]
+}

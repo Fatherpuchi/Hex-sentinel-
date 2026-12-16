@@ -5876,6 +5876,127 @@ def _pw_candidates():
     return out[:PW_MAX_COINS]
 
 
+def _r_cmd_match(text):
+    try:
+        import r_cmd as _R
+        return _R.parse_r(text) is not None
+    except Exception:
+        return False
+
+
+def run_r(request):
+    """Hidden command r (r_v1, errata 104): random coins from the whole Binance USD-M USDT perpetual universe. PAPER ONLY. Changes no decision. The draw is never shown to an AI."""
+    import inspect
+    import r_cmd as R
+    mode, n = R.parse_r(request) or (None, None)
+    if mode is None:
+        print("r: not an r command")
+        return
+    state = R.load_progress()
+    print("\n" + header("HEX SENTINEL - R (random coins)", "🎲"))
+    if mode == "dry":
+        plan = R.plan_call(state, 1, pick=False)
+        if not plan["ok"]:
+            print("r dry: " + plan["reason"])
+        else:
+            print("r dry: %d coins drawable | r today: %d done, %d failed attempts | "
+                  "unfinished picks: %s | nothing drawn"
+                  % (len(plan["pool"]), len(state["done"]), state["failed_total"],
+                     " ".join(R.unfinished(state)) or "none"))
+        return
+    if mode == "resume":
+        todo = R.unfinished(state)
+        if not todo:
+            print("r resume: nothing unfinished in today's draw.")
+            return
+        did = state["draw_id"]
+    else:
+        plan = R.plan_call(state, n)
+        if not plan["ok"]:
+            print("r: " + plan["reason"])
+            return
+        lost = R.unfinished(state)
+        if lost:
+            print("note: dropping %d unfinished coin(s) of the previous draw: %s"
+                  % (len(lost), " ".join(lost)))
+        did = R.begin(state, plan)
+        todo = list(state["picks"])
+        for s in todo:
+            state["failed"].pop(s, None)
+        R.save_progress(state)
+        print("draw %d: %d coin(s) from a pool of %d: %s"
+              % (did, len(todo), len(plan["pool"]), " ".join(todo)))
+    try:
+        dup = "print_paper_prediction_result(" in inspect.getsource(run_legacy_pipeline)
+    except Exception:
+        dup = None
+        print("note: could not inspect the pipeline, so the shadow block will not be printed per coin")
+    print("%d coin(s), %d s pause between coins. Paper only. Changes no decision. "
+          "'r resume' continues." % (len(todo), SP_DELAY_SECONDS))
+    fails = 0
+    try:
+        for i, sym in enumerate(todo, 1):
+            print(c("\n[%d/%d] %s (r)" % (i, len(todo), sym), CYAN, bold=True))
+            try:
+                globals().pop("_V2_STASH", None)
+                result = run_legacy_pipeline(sym)
+                if not isinstance(result, dict):
+                    raise RuntimeError("no result returned")
+                if dup is False:
+                    _shadow_display(result)
+                    _counterfactual_log(result)
+                R.mark_done(state, sym, {"signal": result.get("signal"),
+                            "final_action": result.get("final_action"),
+                            "risk_status": result.get("risk_status")})
+                R.save_progress(state)
+                try:
+                    _v2_1_shadow_hook(sym, result)
+                    _v2_1_gemini_hook(sym, result)
+                except Exception as e2:
+                    print("  (v2.1 hooks: " + str(e2)[:50] + ")")
+                try:
+                    R.log_run(did, sym, "DONE", result)
+                except Exception as e3:
+                    print("  (r not logged: " + str(e3)[:50] + ")")
+                fails = 0
+            except (Exception, SystemExit) as exc:
+                msg = ("Stage 1 pipeline failed (see output above)"
+                       if isinstance(exc, SystemExit) else str(exc)[:80])
+                print("WARNING %s failed: %s" % (sym, msg))
+                R.mark_failed(state, sym, msg)
+                try:
+                    R.log_run(did, sym, "FAILED", None)
+                except Exception:
+                    pass
+                fails += 1
+            R.save_progress(state)
+            if fails >= SP_MAX_CONSECUTIVE_FAILS:
+                print("Stopping: %d coins in a row failed. Progress saved; 'r resume' retries." % fails)
+                break
+            if state["failed_total"] >= R.MAX_FAILED_PER_DAY:
+                print("Stopping: daily failed-attempt cap reached (%d). Progress saved." % R.MAX_FAILED_PER_DAY)
+                break
+            if i < len(todo):
+                for _ in range(SP_DELAY_SECONDS):
+                    time.sleep(1)
+    except KeyboardInterrupt:
+        R.save_progress(state)
+        print("\nStopped by user. Progress saved; 'r resume' continues.")
+    print("\n" + header("R - SUMMARY (today, UTC)", "📋"))
+    print("%-8s %-14s %s" % ("coin", "final action", "risk status"))
+    for sy in state["picks"]:
+        d = state["done"].get(sy)
+        if d:
+            print("%-8s %-14s %s" % (sy.replace("USDT", ""), str(d.get("final_action")),
+                                     str(d.get("risk_status"))[:32]))
+        elif sy in state["failed"]:
+            print("%-8s FAILED: %s" % (sy.replace("USDT", ""), state["failed"][sy]))
+        else:
+            print("%-8s not yet run" % sy.replace("USDT", ""))
+    print("r today: %d done, %d failed attempts" % (len(state["done"]), state["failed_total"]))
+    print(live_execution_line("BLOCKED"))
+
+
 def run_pw(args):
     """Command pw (previous wins): rerun the normal predict pipeline for the pw list. PAPER ONLY. Changes no decision."""
     import json, inspect, sqlite3
@@ -12487,6 +12608,13 @@ def demo_interface():
                     _sp.run([_sys.executable, _s] + raw_request.split()[1:])
                 except Exception as e:
                     print("stocks command error: " + str(e))
+                continue
+
+            if _r_cmd_match(user_request):
+                try:
+                    run_r(user_request)
+                except (Exception, SystemExit) as e:
+                    print("r error: " + str(e))
                 continue
 
             if user_request == "pw" or user_request.startswith("pw "):

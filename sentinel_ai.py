@@ -7634,6 +7634,14 @@ def run_legacy_pipeline(symbol="BTCUSDT"):
     except Exception:
         pass
 
+    # persona_v1 (errata 108): display only, never changes a decision
+    try:
+        import persona
+        persona.say(dict(locals(), status=status, signal=signal,
+                         risk_status=risk_status, final_action=final_action))
+    except Exception:
+        pass
+
     return {
         "symbol": symbol,
         "current_price": current_price,

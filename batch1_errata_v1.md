@@ -387,3 +387,12 @@ ctx_line.py built to the frozen ctx_line_v1 spec, plus one hook after the
 gate_trace hook in sentinel_ai.py (so it also prints on r calls). Read-only:
 no AI, network or decision input. Owner-pasted selftest and check passed.
 No live decision line seen yet.
+
+## Errata 108: persona_v1 code (display only)
+
+persona.py built to the frozen persona_v1 spec, plus one hook after the
+ctx_line hook. Choices the spec left open: a stop is shown only if the AI
+texts give one matching value on the right side of price, else 'per plan';
+the direction is n/a unless engine and both AIs agree; record reads
+sentinel.db. For persona_v2: template 5 is checked before template 7, so an
+engine HOLD may print as a guard hold. No live line seen yet.

@@ -396,3 +396,7 @@ texts give one matching value on the right side of price, else 'per plan';
 the direction is n/a unless engine and both AIs agree; record reads
 sentinel.db. For persona_v2: template 5 is checked before template 7, so an
 engine HOLD may print as a guard hold. No live line seen yet.
+
+## Errata 109: stocks_ai_v1 spec FROZEN (text only)
+
+stocks_ai_v1.md added. No code yet.

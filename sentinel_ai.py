@@ -7627,6 +7627,13 @@ def run_legacy_pipeline(symbol="BTCUSDT"):
     except Exception as _e:
         print("  (gate trace not logged: " + str(_e)[:50] + ")")
 
+    # ctx_line_v1 (errata 107): display only, never changes a decision
+    try:
+        import ctx_line
+        ctx_line.say(symbol)
+    except Exception:
+        pass
+
     return {
         "symbol": symbol,
         "current_price": current_price,

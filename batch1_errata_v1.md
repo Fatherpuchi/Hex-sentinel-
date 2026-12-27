@@ -380,3 +380,10 @@ hl_wallets_v1.json (the fixed set of 100 Hyperliquid accounts, largest by accoun
 
 ## Errata 106 (2026-12-16): r command (r_v1 code)
 r_cmd.py (selftest | check) holds the logic: strict parser, pool filter, secrets.SystemRandom draw, progress, caps, tables shadow_r_draws and shadow_r_runs. sentinel_ai.py gets run_r (inserted before def run_pw, modelled on run_pw) and a handler before the pw handler, matching user_request through r_cmd.parse_r. No AI call in r_cmd.py; the AIs never see the pool or the draw. Details not in the spec: a symbol is skipped when exchangeInfo has an underlyingType that is not COIN (the field name is from memory, unverified); the pool hash is over the pool after exclusions; a new r call drops the unfinished coins of the previous draw and clears their failed marks; r rows reach gate_trace with source predict_or_other (join shadow_r_runs by symbol and time). Not in daily.sh. The first real draw is owner-pasted; whether an earlier branch of the command loop catches r text is UNSEEN (test with r dry). Next free errata number: 107.
+
+## Errata 107: ctx_line_v1 code (display only)
+
+ctx_line.py built to the frozen ctx_line_v1 spec, plus one hook after the
+gate_trace hook in sentinel_ai.py (so it also prints on r calls). Read-only:
+no AI, network or decision input. Owner-pasted selftest and check passed.
+No live decision line seen yet.

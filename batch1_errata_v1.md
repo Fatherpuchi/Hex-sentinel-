@@ -409,3 +409,9 @@ per UTC day. Entry = first close after the call, exit = the next one; a move
 under 0.25 daily sd is VOID. No verdict before 100 counted calls. Paper only.
 Also in stocks.py: 3 tries on Binance downloads; score now counts all rows,
 not only the newest 30.
+
+## Errata 111: predict_route_v1
+
+Inside Hex, predict NAME now goes to the stock rule when NAME is a TradFi
+perpetual, has a dot, or is on neither Binance spot nor futures. Coins run
+as before. If the check fails, the coin path runs.

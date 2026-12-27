@@ -12758,6 +12758,14 @@ def demo_interface():
 
                 raw_symbol = parts[1].upper()
 
+                # predict_route (errata 111): stock names go to the stock rule
+                try:
+                    import predict_route
+                    if predict_route.stock(raw_symbol):
+                        continue
+                except Exception as _e:
+                    print("  (stock check failed: " + str(_e)[:60] + ")")
+
                 if raw_symbol.endswith("USDT"):
                     symbol = raw_symbol
                 else:

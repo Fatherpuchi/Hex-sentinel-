@@ -400,3 +400,12 @@ engine HOLD may print as a guard hold. No live line seen yet.
 ## Errata 109: stocks_ai_v1 spec FROZEN (text only)
 
 stocks_ai_v1.md added. No code yet.
+
+## Errata 110: stocks_world_v1 (rules frozen before the first call)
+
+Non-Binance names go to stocks_world.py: Ghana first, then Yahoo (unofficial).
+Same EMA20/50 + RSI14 rule on daily closes, 60 needed. One saved call per stock
+per UTC day. Entry = first close after the call, exit = the next one; a move
+under 0.25 daily sd is VOID. No verdict before 100 counted calls. Paper only.
+Also in stocks.py: 3 tries on Binance downloads; score now counts all rows,
+not only the newest 30.

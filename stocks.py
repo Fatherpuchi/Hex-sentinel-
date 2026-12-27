@@ -11,7 +11,13 @@ WARN = "UNVALIDATED paper research. The EMA/RSI rule showed no edge on coins, st
 
 def get(path, params=None):
     q = FAPI + path + (("?" + urllib.parse.urlencode(params)) if params else "")
-    return json.loads(urllib.request.urlopen(urllib.request.Request(q, headers={"User-Agent": "hex-stocks/2"}), timeout=25).read().decode())
+    for attempt in (1, 2, 3):
+        try:
+            return json.loads(urllib.request.urlopen(urllib.request.Request(q, headers={"User-Agent": "hex-stocks/2"}), timeout=25).read().decode())
+        except OSError:
+            if attempt == 3:
+                raise
+            time.sleep(2)
 
 
 def meta():
@@ -97,6 +103,8 @@ def predict(text):
     rows = load()
     sym, near = resolve(text, rows)
     if not sym:
+        import stocks_world
+        return stocks_world.predict(text, near)
         print(Y + "'%s' is not a trading TradFi perpetual." % text + (" Did you mean: " + ", ".join(near) + "?" if near else " Try: stocks all") + X)
         return
     r = next(x for x in rows if x["sym"] == sym)
@@ -156,7 +164,7 @@ def score():
     for pid, sym, d, t, en, ex, ret, res in rows:
         col = G if res == "HIT" else (R if res == "MISS" else (D if res == "VOID" else Y))
         print(f"{col}{pid:3d} {sym:14s} {d:5s} {t:19s} {en:10.4f} {(ex or 0):10.4f} {(ret or 0) * 100:+7.2f}%  {res or 'pending'}{X}")
-    h, mi = sum(1 for r in rows if r[7] == "HIT"), sum(1 for r in rows if r[7] == "MISS")
+    h, mi = (c.execute("SELECT COUNT(*) FROM preds WHERE result=?", (x,)).fetchone()[0] for x in ("HIT", "MISS"))
     print(f"{D}scored: {h} hit, {mi} miss ({h + mi} counted). Under 100 counted calls this says nothing. Compare with always-UP before believing any rate.{X}")
 
 
@@ -262,7 +270,9 @@ def main(a):
     if mode == "predict":
         return predict(" ".join(a[1:])) if len(a) > 1 else print("usage: stocks predict <ticker>")
     if mode in ("score", "log"):
-        return score()
+        score()
+        import stocks_world
+        return stocks_world.score()
     if mode == "menu":
         return menu()
     if mode == "africa":

@@ -419,3 +419,7 @@ as before. If the check fails, the coin path runs.
 ## Errata 112: stocks_ai_v2 (spec and code, frozen before the first ask)
 
 stocks_ai.py and stocks_ai_v2.md added; predict routing and stocks score call it.
+
+## Errata 113: signal_v2 spec FROZEN (text only)
+
+Added before its test data was looked at. No code yet.

@@ -272,7 +272,9 @@ def main(a):
     if mode in ("score", "log"):
         score()
         import stocks_world
-        return stocks_world.score()
+        stocks_world.score()
+        import stocks_ai
+        return stocks_ai.score()
     if mode == "menu":
         return menu()
     if mode == "africa":

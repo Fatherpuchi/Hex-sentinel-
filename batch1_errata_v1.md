@@ -415,3 +415,7 @@ not only the newest 30.
 Inside Hex, predict NAME now goes to the stock rule when NAME is a TradFi
 perpetual, has a dot, or is on neither Binance spot nor futures. Coins run
 as before. If the check fails, the coin path runs.
+
+## Errata 112: stocks_ai_v2 (spec and code, frozen before the first ask)
+
+stocks_ai.py and stocks_ai_v2.md added; predict routing and stocks score call it.

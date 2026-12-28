@@ -28,6 +28,11 @@ def stock(name):
         return False
     print("\n%s is not a crypto coin here, so this is a stock paper call." % name)
     stocks.predict(name)
+    try:
+        import stocks_ai
+        stocks_ai.ask(name)
+    except Exception as e:
+        print("AI: unavailable (%s)" % type(e).__name__)
     return True
 
 def selftest():

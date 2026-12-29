@@ -427,3 +427,8 @@ Added before its test data was looked at. No code yet.
 ## Errata 114: signal_v3 spec and code FROZEN before the first run
 
 Replaces signal_v2 (errata 113), which was never run and never saw data.
+
+## Errata 115: signal_v4 spec and code FROZEN before the first run
+
+signal_v3 result (2026-12-27): BUY rsi7_10 DROP (43.9 vs market 46.5, 224 days);
+SELL vol3 TOO FEW (64.5 vs 53.2, 70 days). signal_v4 judges on unused data.

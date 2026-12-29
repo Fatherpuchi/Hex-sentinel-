@@ -423,3 +423,7 @@ stocks_ai.py and stocks_ai_v2.md added; predict routing and stocks score call it
 ## Errata 113: signal_v2 spec FROZEN (text only)
 
 Added before its test data was looked at. No code yet.
+
+## Errata 114: signal_v3 spec and code FROZEN before the first run
+
+Replaces signal_v2 (errata 113), which was never run and never saw data.

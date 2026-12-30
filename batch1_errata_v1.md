@@ -439,3 +439,7 @@ SELL vol3 TOO FEW (64.5 vs 53.2, 70 days). signal_v4 judges on unused data.
 55.7 (301), SELL fvol3 fpos 55.4 (377), SELL rev3_0.05 btcdown 55.8 (283),
 SELL fbrk20 btcdown 60.7 (244). Model DROP. vol3 SELL re-check DROP (49.8, 201).
 Data sets C and B are now used. signal_live.py records the four on paper.
+
+## Errata 117: signal_v5 spec and code FROZEN before the first run
+
+About 10,700 candidates, judged on coins never downloaded before.

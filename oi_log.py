@@ -224,7 +224,9 @@ def grade(db=None, fetch=None, now=None, limit=RUN_LIMIT, pause=0.15):
                     ret, cl = (c / px - 1) * 100, c
                     if abs(ret) > 60:
                         ret, bad = None, True
-        except Exception:
+        except Exception as e:
+            if isinstance(e, OSError) and getattr(e, 'code', None) != 400:
+                final = False  # network trouble: retry later
             ret = None
         if pause:
             time.sleep(pause)

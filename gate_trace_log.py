@@ -164,7 +164,9 @@ def run(db=None, fetch=None, now=None, limit=RUN_LIMIT, pause=0.15):
                         ret, cl = (c / px - 1) * 100, c
                         if abs(ret) > 60:
                             ret = None
-            except Exception:
+            except Exception as e:
+                if isinstance(e, OSError) and getattr(e, 'code', None) != 400:
+                    final = False  # network trouble: retry later
                 err = True
             if pause:
                 time.sleep(pause)

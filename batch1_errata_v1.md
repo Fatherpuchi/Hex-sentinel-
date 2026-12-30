@@ -451,3 +451,10 @@ vs 53 (183 days). STAYS: fbrk20 btcdown 64.5, rev7_0.1 btcdown 63.7, ffol3_0.05
 up+btcdown 60.8, ffol7_0.05 up+btcdown 60.2, fvol3 fpos 58.5. Every BUY DROP or
 TOO FEW. Caveat: same days as signal_v4 B; on 2020-2022 data rev3 btcdown got
 only 52 vs 49 and rev7 btcdown 51 vs 49, so these depend on the market phase.
+
+## Errata 119: network errors no longer write rows off
+
+oi_log, hlw_log, gate_trace_log: a failed download on a row older than 30h set
+grade UNAVAILABLE for good. Now it stays pending (HTTP 400 and a missing candle
+still set it). Rows with grade UNAVAILABLE were reopened by script for regrading:
+{'shadow_oi_v1': 75, 'shadow_hlw_v1': 13, 'shadow_gate_trace': 0}. Copy kept: shadow.db.bak_regrade. No spec changed, no outcomes read.

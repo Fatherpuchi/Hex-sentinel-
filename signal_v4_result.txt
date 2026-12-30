@@ -1,0 +1,30 @@
+2297 strategies, unused old days 1067
+BUY model [all] 51.7 on 399 unused days: DROP
+  A 51v49(259) C 53v51(220) B 50v47(179)
+SELL model [all] 52.3 on 508 unused days: DROP
+  A 56v50(303) C 52v49(363) B 52v53(145)
+last find, re-checked:
+SELL vol3 [all] 49.8 on 201 unused days: DROP
+  A 56v50(143) C 42v49(131) B 64v53(70)
+BUY rsi7_10 [fneg] 50.6 on 276 unused days: DROP
+  A 61v49(146) C 64v51(84) B 45v47(192)
+BUY rsi7_10 [hivol] 49.8 on 178 unused days: DROP
+  A 61v49(115) C 57v51(77) B 45v47(101)
+BUY rev7_0.05 [hivol] 51.4 on 252 unused days: DROP
+  A 60v49(150) C 56v51(135) B 46v47(117)
+BUY rsi14_20 [fneg] 52.1 on 243 unused days: DROP
+  A 59v49(122) C 62v51(73) B 48v47(170)
+BUY rev3_0.05 [lovol] 55.7 on 301 unused days: STAYS ON TEST
+  A 58v49(195) C 59v51(167) B 51v47(134)
+BUY factors: fneg +2.1, calm +0.8, lovol +0.8, bigmove +0.5, down +0.4, btcup +0.4, hivol -0.2, fpos -0.3, up -0.4, btcdown -0.9
+SELL rev7_0.1 [btcdown] 53.7 on 379 unused days: DROP
+  A 60v50(182) C 51v49(217) B 57v53(162)
+SELL fvol3 [fpos] 55.4 on 377 unused days: STAYS ON TEST
+  A 59v50(253) C 54v49(280) B 60v53(97)
+SELL rev3_0.05 [btcdown] 55.8 on 283 unused days: STAYS ON TEST
+  A 59v50(139) C 52v49(163) B 61v53(120)
+SELL fbrk20 [btcdown] 60.7 on 244 unused days: STAYS ON TEST
+  A 58v50(146) C 57v49(150) B 67v53(94)
+SELL mom14_0.05 [up] 46.2 on 219 unused days: DROP
+  A 57v50(154) C 47v49(141) B 44v53(78)
+SELL factors: up +0.7, btcdown +0.5, hivol +0.4, fpos +0.4, btcup -0.2, bigmove -0.5, down -0.7, calm -0.9, lovol -1.0, fneg -2.2

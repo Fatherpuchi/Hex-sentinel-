@@ -1,0 +1,7 @@
+210 strategies with calls, 40 coins
+BEST BUY: rsi7_10
+  old: 57.4 vs market 49.1, 241 days
+  new: 43.9 vs market 46.5, 224 days, net -0.41% -> DROP
+BEST SELL: vol3
+  old: 56.8 vs market 50.6, 124 days
+  new: 64.5 vs market 53.2, 70 days, net +1.87% -> TOO FEW

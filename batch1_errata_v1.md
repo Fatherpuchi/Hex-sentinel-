@@ -432,3 +432,10 @@ Replaces signal_v2 (errata 113), which was never run and never saw data.
 
 signal_v3 result (2026-12-27): BUY rsi7_10 DROP (43.9 vs market 46.5, 224 days);
 SELL vol3 TOO FEW (64.5 vs 53.2, 70 days). signal_v4 judges on unused data.
+
+## Errata 116: signal_v4 result and signal_live_v1
+
+2297 strategies, none PASS. STAYS ON TEST on unused days: BUY rev3_0.05 lovol
+55.7 (301), SELL fvol3 fpos 55.4 (377), SELL rev3_0.05 btcdown 55.8 (283),
+SELL fbrk20 btcdown 60.7 (244). Model DROP. vol3 SELL re-check DROP (49.8, 201).
+Data sets C and B are now used. signal_live.py records the four on paper.

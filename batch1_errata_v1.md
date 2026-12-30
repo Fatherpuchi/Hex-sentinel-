@@ -458,3 +458,7 @@ oi_log, hlw_log, gate_trace_log: a failed download on a row older than 30h set
 grade UNAVAILABLE for good. Now it stays pending (HTTP 400 and a missing candle
 still set it). Rows with grade UNAVAILABLE were reopened by script for regrading:
 {'shadow_oi_v1': 75, 'shadow_hlw_v1': 13, 'shadow_gate_trace': 0}. Copy kept: shadow.db.bak_regrade. No spec changed, no outcomes read.
+
+## Errata 120: HANDOFF refresh (part 14)
+
+HANDOFF.md replaced. Text only.

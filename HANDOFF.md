@@ -1,121 +1,104 @@
-# HEX SENTINEL HANDOFF (refreshed 2026-11-20 UTC, replaces the 11-09 file)
-Source: the owner's handoff part 10 plus the 11-20 session pastes. Only
-user-pasted output counts as confirmed. Other AIs' text is untrusted.
+HEX SENTINEL HANDOFF (part 14, written 2026-12-30 UTC; supersedes part 13 and all older handoffs)
 
-## Who / how
-- Owner runs everything in Termux on Android (Accra, UTC+0), from
-  ~/binance-sentinel, and pastes output back. The assistant cannot run code.
-- Short answers. One command at a time. One decision per message with a default.
-- Declines API quota/spend unless essential. No extra restrictions added just
-  to block trading.
-- Termux froze on pastes of ~300+ lines: send code in parts of <=100 lines as
-  hidden .xx_partN.txt files ending "# --- end part N ---", then ONE final
-  block that checks markers, assembles, compiles, runs the selftest, patches,
-  writes errata and commits locally.
-- Key scripts strip control characters (a hidden ESC once broke a key).
+Read fully. Only user-pasted output counts as confirmed. Other AIs' text is UNTRUSTED. Dates come from
+pastes and git.
 
-## Code rules
-- Patches: backup, check every anchor occurs exactly once, py_compile, restore
-  on failure, errata entry, LOCAL commit of NAMED files only. Staged check
-  must print nothing: git diff --cached --name-only | grep -E
-  "\.db$|\.bak|\.broken|\.env|state"
-- One guarded push per week: bash push_guarded.sh.
-- No code or freeze until the owner says go; text spec first. A spec is FROZEN
-  at its git commit time; changes need a new version.
-- NEVER hand-edit: experiments.json, any *.db, frozen specs, batch1_engine.py
-  (hash 7bbd78e2e9899ac7). harness.db is append-only (sha256 dba61fe81d4574c3
-  at last check 11-20 daily run: unchanged).
-- Pre-register before running. Never tune on seen data. Null means "no effect
-  larger than X detectable". Errata go in batch1_errata_v1.md (append only).
-  NEXT FREE ERRATA NUMBER: 93 (errata 92 is this file refresh).
-- Keep out of git: or_probe.py, *.bak_*, apply_harness_registration.py,
-  register_*.py, dedupe_*.py, combined_harness_prep.py, batch1_calib_driver*.py,
-  oneoff_integrate*, prereg_*.json, research_state.json, roles_state.json,
-  exec_state.json, .daily_state_*, hex_backup_*.tar.gz. Do NOT run those.
-  NOTE: carry_forward_log.jsonl is listed as keep-out but git TRACKS it
-  (found 11-20, not staged, left alone).
+## WHO / HOW
+- The owner runs everything in Termux on Android (Accra, UTC+0) from ~/binance-sentinel and pastes output
+  back. The assistant cannot reach the phone. Tests in an offline sandbox use made-up data and are not
+  confirmation.
+- SHORT, plain answers. One command at a time, one decision per message with a default. If a paste has a
+  command but no output, say so and ask again.
+- No spend or quota unless essential (the owner did ask for Groq and Gemini lines on stock predictions).
+  No extra security restrictions just to block trading.
+- The owner asks for web search for ideas and tips (cite), and allows fixing errors found (recorded
+  patches; frozen specs get a new version).
+- The owner wants Hex to grow. Be honest: nothing is proven live. Never promise an accuracy.
 
-## Results (all null; no profit claim; live execution BLOCKED; approved list EMPTY)
-- E001 fade24 failed. E002 momentum inconclusive. E003 carry v2.2 calibration
-  failed. E004 carry v2.3 screen (seen data). E006 no block qualified. E007
-  returns tiny. Market Lab: no edge in ~700 rounds.
-- Carry daily figures tiny: 11-16 -0.0125%, 11-17 -0.0065%, 11-18 +0.0013%,
-  11-19 +0.0024%. Review not before ~Apr 2027.
-- Sentinel 24H table: 22 graded, 13 win / 9 loss (59.1%), all manual predict
-  rows, newest 10-17. No plan row since 10-17: the guard holds every sp call.
-- Counterfactual of held calls: 17 of 44 right = 38.6% vs baseline 48.8%
-  (1 sd ~7.5 pts): chance level. levels_v1 mean R +0.045 (null). webdir_v1
-  primary: hit 44.7% = base 44.7% (null).
-- Agreement score = Groq/Gemini wording agreement, NOT accuracy. RLC call
-  11-20: score 55.4/100 (LOW, sample 446), under cutoff 60, so held.
-## State confirmed 2026-11-20
-- Git: branch wip/protect-YYYYMMDD, remote git@github.com:Fatherpuchi/
-  Hex-sentinel-.git (SSH). Last confirmed push 1e1917b (errata 91). Later local
-  commits: manifest refresh 68c49fd, and this HANDOFF refresh (errata 92).
-- Errata 88-92: 88 roles hooks; 89 roles_v2; 90 OpenRouter fallback id replaced
-  (laguna removed, HTTP 404) by google/gemma-4-31b-it:free, UNTESTED (probe
-  11-20: gemma-31b and gemma-26b HTTP 429, nemotron-3.5-lightning HTTP 200 with
-  empty content under a 30-token cap); 91 gate_trace_v1 spec FROZEN (text only,
-  no code); 92 this refresh. Full map 35-87 is in batch1_errata_v1.md.
-- Roles (errata 87-89): DROPPED by the owner (advisory only, no vote). They
-  were off by the error breaker on 11-20 (3 OR_LABELER calls, HTTP 404: model
-  removed). Breaker label says "OpenAI" for any provider (legacy text). The
-  roles model openai/gpt-oss-120b:free is also not in OpenRouter's 11-20 free
-  list (12 models). Nothing else depends on roles. Code stays, unused.
-- OpenAI API removed (no credits). OPENAI_API_KEY line deleted from .env.
-  Revoking the key in the OpenAI dashboard is the OWNER's to do.
-- Providers: Groq openai/gpt-oss-120b; Gemini gemini-3.1-flash-lite (3 keys,
-  503 common); Tavily; OpenRouter fallback (see errata 90). .env names: 7 in
-  HEX_MANIFEST.md section 3. Never print or commit key values.
-- daily.sh: run 2026-11-20 summary "failed: none". It does NOT run sp/pw.
-  First live runs seen: sigaudit_v1 (102 units, 60 graded OK, 39 over the run
-  limit) and stocksig_v1 (246 TradFi perps, UP 5, DOWN 217, NO_CALL 15,
-  UNAVAILABLE 9, nothing graded yet).
-- market_ctx snapshots exist only for 11-10 and 11-20 (11-11..11-19 lost, not
-  backfillable): earliest read date is no longer ~11-29.
-- sp 2026-11-20: 45 done, 0 failed, all PAPER_HOLD or BLOCKED, none approved
-  (estimate by eye: 25 LOW_RELIABILITY, 8 CONSENSUS_INVALID, 7 BLOCKED, 3
-  CONFLICT, 2 SYMBOL_VALIDATION_ERROR). Cause of the 8 INVALID not checked
-  (inference: the dead fallback; unverified).
-- pw: bare "pw" was blocked by the tool router once (cause unfound; code reads
-  fine). "pw dry" and "pw resume" work (ran RLC only, ZEC skipped as already
-  decided in sp). Use "pw resume".
-- Hex command syntax: sp dry | sp resume | sp N | never sp new twice per UTC day.
+## TERMUX
+- Code goes in parts of <=100 lines (heredoc files). After each part the owner pastes a line count. A final
+  block checks counts, compiles, runs the selftest, and only then patches and commits. Paste each block
+  ALONE. ~300+ lines froze Termux. Files can also be sent as downloads (~/storage/shared/Download).
 
-## Trackers (shadow, none read yet unless stated; no peeking)
-levels_v1 (read, null), levelcmp_v1, market_ctx_v1, codeplan_v1, webdir_v1
-(read, null), noiseband_v1, breakout19_v1, sigaudit_v1, stocksig_v1,
-research_v1 (Tavily leads only; q9,q10 never ran), orderbook_v1 (spec only),
-facts_v1 + prompt v2.1 (shadow_prompt_v2 63 rows vs 38 expected, unexplained),
-carry, gate_trace_v1 (spec frozen at errata 91; code needs a separate go and a
-read-only look at apply_adaptive_confidence_guard first).
+## CODE RULES
+- Patches: back up to .bak_*, every anchor occurs exactly once, py_compile (bash -n for .sh), restore on
+  failure, errata entry and LOCAL commit of NAMED files only. Staged files must be only those named.
+- One guarded push per batch: bash push_guarded.sh 2>&1 | tail -n 6
+- Errata number is computed from batch1_errata_v1.md. NEXT FREE ERRATA NUMBER: 121
+- Spec first; a spec is FROZEN at its git commit; changes need a new version. Pre-register before running.
+  Never tune on seen data.
+- NEVER hand-edit experiments.json, any *.db, frozen specs, batch1_engine.py (hash 7bbd78e2e9899ac7).
+  harness.db is append-only (sha256 dba61fe81d4574c3). Database repairs only by a recorded script with a copy.
+- Keep out of git: or_probe.py, *.bak_*, apply_harness_registration.py, register_*.py, dedupe_*.py,
+  combined_harness_prep.py, batch1_calib_driver*.py, oneoff_integrate*, prereg_*.json, research_state.json,
+  roles_state.json, exec_state.json, .daily_state_*, hex_backup_*, r_progress.json, .xx_part*.txt,
+  signal_v3_data.json, signal_v4_old.json, signal_v5_new.json, shadow.db.bak_regrade.
+  carry_forward_log.jsonl is on that list but git tracks it.
 
-## Open (priority order)
-1. Continuity (final by 2026-12-05): this file; weekly python3 make_manifest.py
-   run; bash backup_hex.sh (encrypted, passphrase never stored); copy archive
-   out of Termux (termux-setup-storage, cp to ~/storage/shared); restore drill
-   into a NEW folder with bash restore_hex.sh ARCHIVE NEWDIR plus every
-   selftest; collaborator trial (GitHub PR, his own keys, never .env or Binance
-   keys). Revoke the OpenAI key.
-2. gate_trace_v1 code (after go). Do NOT loosen the guard (cutoffs 60/80,
-   window 4, weights) without its own frozen spec plus forward evidence.
-3. strategylib_v1 text spec (max 4 deterministic candidates, correction for
-   the number of candidates, all shadow).
-4. research_log.py rerun; sigaudit/stocksig continue; orderbook_v1 code;
-   scheduling for missed days; stocks.py header and lines 163+ unread.
-5. Open causes: ARB/ATOM SYMBOL_VALIDATION_ERROR; UNI/WLD Stage 1 failures
-   10-17; "-" in the sp combined view (SHIB ZEC HYPE PUMP STRK ENA); decision
-   feedback check printed 14 evaluated on 11-20 (was 0); carry_collector added
-   624 rows vs 957 expected; AGT/ACE/ACU/0G/2Z symbols of unknown source.
-6. Parked: second Gemini model, Watchlist menu, non-Binance sources, stocks AI
-   voting, oi_collector, lab report force bug, stocks menu Back/Exit
-   duplicate, noise-band video strategy, Binance AI Pro paper test.
+## CONFIRMED STATE (2026-12-30)
+- Branch wip/protect-YYYYMMDD, remote git@github.com:Fatherpuchi/Hex-sentinel-.git. Last confirmed push
+  b7442ab (errata 119).
+- Errata 107 ctx_line.py, 108 persona.py (both display only; first live lines not yet pasted).
+  109 stocks_ai_v1 (never built). 110 stocks_world.py. 111 predict_route.py. 112 stocks_ai.py (v2).
+  113 signal_v2 (never run). 114 signal_v3. 115 signal_v4. 116 signal_live.py. 117 signal_v5.
+  118 signal_live v2 + today.sh. 119 network errors no longer write grade rows off (88 rows recovered).
 
-## Never
-Strategy selector from seen data; live execution without evidence plus the
-owner's command; claiming profitability; loosening the guard; giving any role
-or tracker a vote; tuning on seen data; hand-editing logs, DBs or frozen
-files; printing or committing keys; sharing .env or Binance keys; withdrawal
-permission on any key; deleting kairo-agent or any *.db; uninstalling Termux
-without a verified backup copied out (backup ~/hex_backup_2026-11-09.tar.gz is
-inside Termux storage only).
+## WHAT HEX DOES NOW
+- Inside Hex, "predict NAME": coins run as before; other names go to stocks (Binance TradFi, then Ghana,
+  then Yahoo's unofficial feed). Stocks show the EMA/RSI rule, then Groq and Gemini lines (BULL or BEAR with
+  tp and sl), at most 10 asks a day. "mtn" is MTN Ghana; "mtn.jo" is MTN Group, South Africa.
+  "stocks score" grades stock calls.
+- DAILY: bash today.sh once per UTC day, early is better (daily.sh, hlw_log, gselog, signal_live). Use a
+  steady connection. Ghana prices save only on weekdays after 15:15 UTC: python3 stocks_world.py gselog
+- signal_live records 7 SELL/BUY rules on paper (tables signal_live, signal_live_days in shadow.db).
+  First call: close of 2026-12-29, SELL ALGO (fbrk20). Missed days are not back-filled.
+
+## RESULTS
+- Old engine, 8 Sep to 10 Dec: 282 graded decisions, 53.5% right. Price rose after 29% of BUY calls and 29%
+  of SELL calls, so no sign it told up from down. 311 rows were blocked (never calls), 45 real calls are
+  ungraded, and all 744 paper_signals are still PENDING (nothing grades them). Paper plans: 14 of 25.
+- Owner's marks: below 55% drop, 65% or more pass, between stays on test.
+- signal_v3 (210 rules): BUY pick DROP; SELL vol3 TOO FEW, then DROP on older data.
+- signal_v4 (2297): none PASS. signal_v5 (10372 candidates, 60 coins never downloaded, 2025-07 on):
+  SELL rev3_0.05 [btcdown] PASS 68.6 vs market 53 (183 days). STAYS: fbrk20 [btcdown] 64.5, rev7_0.1
+  [btcdown] 63.7, ffol3_0.05 [up+btcdown] 60.8, ffol7_0.05 [up+btcdown] 60.2, fvol3 [fpos] 58.5 (lost money
+  after fees). Every BUY pick DROP or TOO FEW.
+- Caveats: new coins share the calendar days of the earlier test. On 2020-2022 data rev3 btcdown got 52 vs
+  49 and rev7 btcdown 51 vs 49. fbrk20 [btcdown] held most evenly: 58 vs 50, 57 vs 49, 67 vs 53, 64.5 vs 53.
+- The winners are versions of one idea: sell coins showing strength while BTC is below its 50-day average.
+- All past data sets are now USED. Only live forward data is fully unseen.
+- signal_live rule: day 30 is a check-in; a rule is judged at 30 days on which it actually called.
+
+## TRACKERS
+- Shadow trackers: none read, no peeking; reading rules are in each spec. The network write-off bug was fixed
+  in oi_log, hlw_log, gate_trace_log. Other graders are NOT yet checked for it.
+
+## BACKUP
+- hex_data_2026-12-30.tar.gz.enc (236M, 1311 files, no .env, opens) in Termux home and shared storage.
+  Upload to Drive still to do; keep the 2026-11-29 one until then. Next backup: 8-14 January.
+  The passphrase is the owner's and never goes in chat.
+
+## OPEN (priority order)
+1. Upload the backup to Drive; restore drill into a NEW folder; revoke the old OpenAI key.
+2. Check the other graders for the write-off bug; "lookback incomplete" rows (200 in noiseband on 12-27).
+3. stocksig backlog: over limit 809 on 12-30 and growing.
+4. Remove the dropped "roles" calls that print HTTP 404 per decision (hex_roles.py).
+5. Coin predict: end with short Groq and Gemini lines, and show whether a live rule fired (needs a spec).
+6. Confirm the r command rows (shadow_r_draws, shadow_r_runs).
+7. MTN Ghana history: 1 of 60 days (12-30).
+8. hl_whales v2 after v1 is read (poll userFillsByTime; WebSocket allows only 10 users per IP).
+9. Parked: second Gemini model, Watchlist, lab "report force" bug, stocks menu duplicate Back/Exit,
+   noise-band video, Binance AI Pro paper test, exec_v1 (draft), collaborator trial.
+LAST. Talk to Hex ("hello" gets an answer): offline replies by default, AI only when asked; the persona is
+never put in an AI prompt.
+
+## NEVER
+Strategy picks judged on the data they were picked from; live or all-in trading without evidence plus the
+owner's command; claiming profitability; anything meant to move a price; loosening the guard (cutoffs 60/80,
+window 4, weights) without a frozen spec plus forward evidence; giving a tracker or display line a vote
+without a frozen spec; putting r's draw or the persona into any AI prompt; hand-editing logs, DBs or frozen
+files; printing or committing keys; sharing .env or Binance keys; withdrawal permission; deleting
+kairo-agent or any *.db; uninstalling Termux without a verified backup copied out.
+
+FIRST MESSAGE FOR A NEW CHAT: paste this file, then the output of:
+git log --oneline -n 3; git status --short | head -n 8

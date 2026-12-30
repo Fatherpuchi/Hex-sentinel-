@@ -6,7 +6,8 @@ import signal_v3 as s3
 import signal_v4 as s4
 DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shadow.db")
 DAY = 86400000
-WANT = [("fbrk20", -1, "btcdown"), ("rev3_0.05", -1, "btcdown"), ("rev3_0.05", 1, "lovol"), ("fvol3", -1, "fpos")]
+WANT = [("fbrk20", -1, "btcdown"), ("rev3_0.05", -1, "btcdown"), ("rev3_0.05", 1, "lovol"), ("fvol3", -1, "fpos"),
+        ("rev7_0.1", -1, "btcdown"), ("ffol3_0.05", -1, "up+btcdown"), ("ffol7_0.05", -1, "up+btcdown")]
 class Solo(dict):
     def values(self):
         return [self["coin"]]
@@ -15,11 +16,17 @@ def fetch(sym, day):
     for name in (sym, "1000" + sym):
         k = s3.get("/fapi/v1/klines", {"symbol": name, "interval": "1d", "limit": 200, "endTime": end})
         if k:
-            got = s3.get("/fapi/v1/fundingRate", {"symbol": name, "startTime": day * DAY, "endTime": end, "limit": 100})
-            rates = [float(x["fundingRate"]) for x in got or []]
-            time.sleep(0.7)
+            start, fund = (day - 110) * DAY, {}
+            while True:
+                time.sleep(0.7)
+                got = s3.get("/fapi/v1/fundingRate", {"symbol": name, "startTime": start, "endTime": end, "limit": 1000})
+                for x in got or []:
+                    fund.setdefault(int(x["fundingTime"]) // DAY, []).append(float(x["fundingRate"]))
+                if not got or len(got) < 1000:
+                    break
+                start = int(got[-1]["fundingTime"]) + 1
             return {"c": {int(x[0]) // DAY: float(x[4]) for x in k}, "v": {int(x[0]) // DAY: float(x[7]) for x in k},
-                    "f": {day: sum(rates) / len(rates)} if rates else {}}
+                    "f": {d: sum(v) / len(v) for d, v in fund.items()}}
 def calls_for(data, day):
     """same code path as the test: signal_v4.rows on one coin at a time"""
     out = []
@@ -29,7 +36,7 @@ def calls_for(data, day):
         probe = dict(coin, c={**coin["c"], day + 1: coin["c"][day]})
         for d, _, keys, on, _x in s4.rows(Solo(BTCUSDT=data["BTCUSDT"], coin=probe)):
             if d == day:
-                out += [(sym, r, s, f) for r, s, f in WANT if (r, s) in keys and f in on]
+                out += [(sym, r, s, f) for r, s, f in WANT if (r, s) in keys and all(p in on for p in f.split("+"))]
     return out
 def run(path=DB, now=None, get=fetch):
     now = now or time.time()
@@ -78,13 +85,14 @@ def run(path=DB, now=None, get=fetch):
 def selftest():
     def coin(closes, vol=1.0):
         return {"c": dict(enumerate(closes)), "v": {d: 1.0 for d in range(len(closes) - 1)} | {len(closes) - 1: vol},
-                "f": {len(closes) - 1: 0.001}}
+                "f": {d: 0.001 for d in range(len(closes))}}
     flat = [100 + (d % 5) for d in range(200)]
     data = {"BTCUSDT": coin([1000 - d for d in range(201)]), "UPUSDT": coin(flat + [130]), "DNUSDT": coin(flat + [70], 0.5)}
     got, bad = calls_for(data, 200), []
     def ok(name, cond):
         cond or bad.append(name)
     ok("breakout_sell", ("UPUSDT", "fbrk20", -1, "btcdown") in got and ("UPUSDT", "rev3_0.05", -1, "btcdown") in got)
+    ok("pair_filter", ("UPUSDT", "ffol3_0.05", -1, "up+btcdown") in got)
     ok("drop_buy", ("DNUSDT", "rev3_0.05", 1, "lovol") in got)
     with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()) as out:
         p = os.path.join(d, "t.db")

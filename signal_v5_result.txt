@@ -1,0 +1,32 @@
+10372 strategies, judged on 60 new coins
+THE FOUR ON RECORD:
+SELL fbrk20 [btcdown] STAYS
+  new 64.5v53 (137d) net +1.71% old 57v51
+SELL rev3_0.05 [btcdown] PASS
+  new 68.6v53 (183d) net +1.56% old 59v51
+BUY rev3_0.05 [lovol] DROP
+  new 50.3v46 (244d) net +0.10% old 59v49
+SELL fvol3 [fpos] STAYS
+  new 58.5v53 (205d) net -0.30% old 59v51
+TOP BUY:
+BUY fstrk4 [btcdown+fneg] DROP
+  new 51.4v46 (145d) net -0.30% old 63v49
+BUY rsi7_10 [fneg] DROP
+  new 47.2v46 (206d) net -0.32% old 62v49
+BUY rev3_0.05 [lovol+btcup] TOO FEW
+  new 49.8v46 (97d) net +0.35% old 62v49
+BUY rev7_0.05 [btcdown+fpos] DROP
+  new 48.6v46 (155d) net -0.22% old 60v49
+BUY rsi14_20 [fneg] DROP
+  new 50.2v46 (200d) net -0.11% old 60v49
+TOP SELL:
+SELL ffol3_0.05 [up+btcdown] STAYS
+  new 60.8v53 (157d) net +0.63% old 61v51
+SELL mom14_0.2 [up+calm] TOO FEW
+  new 56.3v53 (62d) net +0.98% old 60v51
+SELL pull20_2 [up+calm] TOO FEW
+  new 60.2v53 (81d) net +0.68% old 60v51
+SELL rev7_0.1 [btcdown] STAYS
+  new 63.7v53 (217d) net +0.65% old 60v51
+SELL ffol7_0.05 [up+btcdown] STAYS
+  new 60.2v53 (167d) net +1.21% old 60v51

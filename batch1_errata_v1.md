@@ -443,3 +443,11 @@ Data sets C and B are now used. signal_live.py records the four on paper.
 ## Errata 117: signal_v5 spec and code FROZEN before the first run
 
 About 10,700 candidates, judged on coins never downloaded before.
+
+## Errata 118: signal_v5 result, signal_live_v2, today.sh
+
+10372 strategies, 60 new coins, 2025-07 on. PASS: SELL rev3_0.05 btcdown 68.6
+vs 53 (183 days). STAYS: fbrk20 btcdown 64.5, rev7_0.1 btcdown 63.7, ffol3_0.05
+up+btcdown 60.8, ffol7_0.05 up+btcdown 60.2, fvol3 fpos 58.5. Every BUY DROP or
+TOO FEW. Caveat: same days as signal_v4 B; on 2020-2022 data rev3 btcdown got
+only 52 vs 49 and rev7 btcdown 51 vs 49, so these depend on the market phase.
